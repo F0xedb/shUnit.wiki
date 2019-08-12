@@ -13,14 +13,10 @@ Next `cd` into the directory and make these files
 # Filename: app.sh
 if [[ "$1" == "--echo" ]]; then
    echo "$1"
-elif [[ "$1" == "--add" ]]; then
-   touch $2
-elif [[ "$1" == "--del" ]]; then
-   rm $2
 fi
 ```
 
-The file above is a simple script to either echo something to the screen create or delete a file.
+The file above is a simple script to echo something to the screen.
 Lets test if it works
 
 ```bash
@@ -47,4 +43,42 @@ function Test_echo_multiargument {
 When running the above unit test you should see something like this
 
 ```bash
+Running unit: app.shUnit
+ app test echo
+ Running test: Test_echo
+PASS: hello and hello are equal
+ Running test: Test_echo_hi
+PASS: hi and hi are equal
+ Running test: Test_echo_empty
+PASS:  and  are equal
+ Running test: Test_echo_multiargument
+ERROR: expected hello hi, but got hello instead
+--------------------------------------------------------
+Pass: 3, Errors: 1
+```
+
+As you can see the `--echo` option only listens to the next argument. Lets quickly fix our app
+```bash
+#!/bin/bash
+# Filename: app.sh
+if [[ "$1" == "--echo" ]]; then
+   echo "${@:2}"
+fi
+```
+
+And run our tests again. Now you should see the following
+
+```bash
+ Running unit: app.shUnit
+ app test echo
+ Running test: Test_echo
+PASS: hello and hello are equal
+ Running test: Test_echo_hi
+PASS: hi and hi are equal
+ Running test: Test_echo_empty
+PASS:  and  are equal
+ Running test: Test_echo_multiargument
+PASS: hello hi and hello hi are equal
+--------------------------------------------------------
+Pass: 4, Errors: 0
 ```
