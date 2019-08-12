@@ -140,5 +140,9 @@ Pass: 8, Errors: 7
 
 ### Special functions
 
-* `setup`
-* `setup`
+* `setup` - runs once per file as first function
+* `destroy` - runs once per file as last function
+* `setupTest` - runs just before each test function
+* `destroyTest` - runs after each test function
+
+In the examples above you see a use-case for `setupTest` and `destroyTest`
